@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Untuk Kamu</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #fce4ec; /* Warna pink soft */
+            font-family: 'Arial', sans-serif;
+            text-align: center;
+            overflow: hidden;
+        }
+        .container {
+            position: relative;
+            padding: 30px;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #d81b60; /* Warna pink tua */
+            font-size: 28px;
+        }
+        .buttons {
+            margin-top: 20px;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform 0.2s, background-color 0.2s;
+            margin: 0 10px;
+        }
+        #yesBtn {
+            background-color: #4caf50; /* Hijau */
+            color: white;
+        }
+        #noBtn {
+            background-color: #f44336; /* Merah */
+            color: white;
+            position: absolute;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>[Hallo natt imup],apa kamu kangen ak? 💖</h1>
+        <div class="buttons">
+            <button id="yesBtn">KANGEN BANGET!</button>
+            <button id="noBtn">Nggak</button>
+        </div>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const container = document.querySelector('.container');
+
+        noBtn.addEventListener('mouseover', () => {
+            const containerRect = container.getBoundingClientRect();
+            const btnRect = noBtn.getBoundingClientRect();
+
+            const i = Math.floor(Math.random() * (containerRect.width - btnRect.width));
+            const j = Math.floor(Math.random() * (containerRect.height - btnRect.height));
+
+            noBtn.style.left = i + 'px';
+            noBtn.style.top = j + 'px';
+        });
+
+        yesBtn.addEventListener('click', () => {
+            container.innerHTML = '<h1>YAYY! Aku ak juga kangen kamu! 🥰</h1><p>Makasihhhhhh!!</p>';
+        });
+    </script>
+</body>
+</html>
